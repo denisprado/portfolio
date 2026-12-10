@@ -45,14 +45,18 @@ export const Header = () => {
 				<Link
 					href="/"
 					className={classNames(
-						"h-16 flex items-center shrink-0 px-4 sm:px-6 relative overflow-visible focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-sm",
+						"h-16 flex items-center shrink-0 px-4 sm:px-6 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-sm",
 						{
-							"bg-transparent w-auto md:w-[260px] lg:w-[320px] focus-visible:ring-white focus-visible:ring-offset-primary": isImagePage,
-							"bg-white w-16 md:w-24 focus-visible:ring-primary focus-visible:ring-offset-white": !isImagePage,
+							"bg-transparent w-auto md:w-[260px] lg:w-[320px] overflow-visible focus-visible:ring-white focus-visible:ring-offset-primary": isImagePage,
+							"bg-white w-16 transition-[width] duration-300 ease-out overflow-hidden focus-visible:ring-primary focus-visible:ring-offset-white": !isImagePage,
+							"md:w-24": !isImagePage && !isHovered,
+							"md:w-[240px]": !isImagePage && isHovered,
 						}
 					)}
 					onMouseEnter={() => setIsHovered(true)}
 					onMouseLeave={() => setIsHovered(false)}
+					onFocus={() => setIsHovered(true)}
+					onBlur={() => setIsHovered(false)}
 				>
 					<LogoHeader isImagePage={isImagePage} isHovered={isHovered} />
 				</Link>

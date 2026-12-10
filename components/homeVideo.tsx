@@ -76,20 +76,13 @@ export default function HomeHeroMedia({
 
 	return (
 		<>
-			<div className="absolute inset-0 bg-primary" />
 			<Image
 				src={poster}
 				alt=""
 				fill
 				priority
 				sizes="100vw"
-				className={classNames(
-					"absolute inset-0 object-cover transition-opacity duration-500",
-					{
-						"opacity-100": !showVideo || !isVideoReady,
-						"opacity-0": showVideo && isVideoReady,
-					}
-				)}
+				className="absolute inset-0 object-cover"
 			/>
 			{showVideo && (
 				<video
@@ -98,6 +91,7 @@ export default function HomeHeroMedia({
 					muted
 					loop
 					playsInline
+					preload="auto"
 					aria-hidden="true"
 					className={classNames(
 						"absolute inset-0 size-full object-cover transition-opacity duration-700",
@@ -108,12 +102,13 @@ export default function HomeHeroMedia({
 					)}
 					onCanPlay={handleReady}
 					onLoadedData={handleReady}
+					onPlaying={handleReady}
 					poster={poster}
 				>
 					<source src={src} type="video/mp4" />
 				</video>
 			)}
-			<div className="pointer-events-none absolute inset-0 bg-black/45" />
+			<div className="pointer-events-none absolute inset-0 bg-black/20" />
 			<div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-primary via-primary/80 to-transparent" />
 
 			{showVideo && isVideoReady && (
@@ -121,7 +116,7 @@ export default function HomeHeroMedia({
 					type="button"
 					onClick={togglePlayback}
 					aria-label={isPaused ? "Reproduzir vídeo de fundo" : "Pausar vídeo de fundo"}
-					className="fixed bottom-4 right-4 z-30 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full border border-white/60 bg-primary/80 text-white backdrop-blur-sm transition-colors hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+					className="absolute bottom-4 right-4 z-30 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full bg-transparent text-white/85 drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] transition-colors hover:text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
 				>
 					{isPaused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
 				</button>
