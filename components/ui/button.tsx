@@ -9,7 +9,7 @@ const buttonVariants = cva(
 	{
 		variants: {
 			variant: {
-				default: "border-white border bg-white text-primary text-lg hover:bg-primary/65 hover:text-white delay-100",
+				default: "border-white border bg-white text-primary text-base sm:text-lg hover:bg-primary/90 hover:text-white",
 				destructive:
 					"bg-destructive text-destructive-foreground hover:bg-destructive/90",
 				outline:
@@ -20,9 +20,9 @@ const buttonVariants = cva(
 				link: "underline-offset-4 hover:underline text-primary",
 			},
 			size: {
-				default: "h-10 py-6 px-8",
-				sm: "h-9 px-3 rounded-md",
-				lg: "h-11 px-8 rounded-md",
+				default: "min-h-[44px] py-3 px-8",
+				sm: "min-h-[44px] px-4 rounded-md",
+				lg: "min-h-[44px] px-8 rounded-md",
 			},
 		},
 		defaultVariants: {

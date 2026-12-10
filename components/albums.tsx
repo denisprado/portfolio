@@ -1,12 +1,8 @@
-
-
 import Album from '@/components/album'
 import { Gallery } from '@/payload-types'
-export const revalidate = 60
-
 
 const Albums = ({ albums }: { albums: Gallery[] }) => {
-	if (!albums) {
+	if (!albums || albums.length === 0) {
 		return null
 	}
 

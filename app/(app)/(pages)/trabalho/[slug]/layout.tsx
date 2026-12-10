@@ -6,10 +6,9 @@ export default async function SlugLayout({
 }: {
 	children: React.ReactNode
 }) {
-
 	return (
-		<PageWrapper className="overflow-hidden">
-			<Container className="flex flex-col w-full bg-white dark:bg-neutral-dark-2">
+		<PageWrapper className="overflow-x-clip bg-white">
+			<Container className="flex flex-col w-full bg-white">
 				{children}
 			</Container>
 		</PageWrapper>

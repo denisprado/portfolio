@@ -1,5 +1,3 @@
-import daisyui from "daisyui";
-import flowbitePlugin from "flowbite/plugin";
 import tailwindcssAnimate from "tailwindcss-animate";
 
 /** @type {import('tailwindcss').Config} */
@@ -9,7 +7,6 @@ const config = {
 		"./pages/**/*.{ts,tsx}",
 		"./components/**/*.{ts,tsx}",
 		"./app/**/*.{ts,tsx}",
-		"./node_modules/flowbite-react/**/*.js",
 	],
 	theme: {
 		container: {
@@ -36,13 +33,13 @@ const config = {
 				primary: "hsl(var(--primary))",
 			},
 			colors: {
-				neutral: "#EDEEF0",
-				"neutral-dark-3": "#38383D",
-				"neutral-dark-2": "#3C3C42",
-				"neutral-dark-1": "#45464E",
-				"neutral-light-3": "#A1A4A8",
-				"neutral-light-2": "#C7C9CC",
-				"neutral-light-1": "#EDEEF0",
+				neutral: "hsl(var(--neutral))",
+				"neutral-dark-3": "hsl(var(--neutral-dark-3))",
+				"neutral-dark-2": "hsl(var(--neutral-dark-2))",
+				"neutral-dark-1": "hsl(var(--neutral-dark-1))",
+				"neutral-light-3": "hsl(var(--neutral-light-3))",
+				"neutral-light-2": "hsl(var(--neutral-light-2))",
+				"neutral-light-1": "hsl(var(--neutral-light-1))",
 
 				border: "hsl(var(--border))",
 				input: "hsl(var(--input))",
@@ -102,7 +99,7 @@ const config = {
 			},
 		},
 	},
-	plugins: [daisyui, tailwindcssAnimate, flowbitePlugin],
+	plugins: [tailwindcssAnimate],
 };
 
 export default config;

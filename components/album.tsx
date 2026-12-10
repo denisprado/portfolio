@@ -1,85 +1,106 @@
-'use client'
-
-import imageLoader from '@/app/helpers/loader';
+import { getMediaUrl } from '@/app/helpers/media';
 import { Gallery, Media } from '@/payload-types';
 import Image from 'next/image';
 import Link from 'next/link';
-import React, { ReactNode, useEffect, useState } from 'react';
+import { ReactNode } from 'react';
 
-export const revalidate = 60
-
-const Mockup = ({ children, url }: { children: ReactNode, url: string }) => {
+const Mockup = ({ children, url }: { children: ReactNode; url: string }) => {
 	return (
-		<div className="min-w-full border mockup-browser bg-base-300">
-			<div className="mockup-browser-toolbar">
-				<div className="input"><Link href={url} target='_blank'>{url}</Link></div>
+		<div className="w-full overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+			<div className="flex items-center gap-3 border-b border-border bg-neutral-light-1/70 px-4 py-3">
+				<div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
+					<span className="h-2.5 w-2.5 rounded-full bg-neutral-light-3" />
+					<span className="h-2.5 w-2.5 rounded-full bg-neutral-light-3" />
+					<span className="h-2.5 w-2.5 rounded-full bg-neutral-light-3" />
+				</div>
+				<Link
+					href={url}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="inline-flex min-h-[36px] flex-1 items-center truncate rounded-md border border-border bg-white px-3 py-1.5 text-xs sm:text-sm text-neutral-dark-2 hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+				>
+					<span className="truncate">{url}</span>
+				</Link>
 			</div>
-			<div className="relative flex items-start justify-start w-full h-full bg-base-200">
+			<div className="relative flex w-full items-start justify-start bg-white">
 				{children}
 			</div>
 		</div>
-	)
-}
+	);
+};
 
 const Album = ({ album }: { album: Gallery }) => {
+	const hasSidebar = Boolean(album.title || album.description);
 
 	return (
-		<div className='flex flex-col h-full gap-4 m-8'>
-			<div className='flex flex-row h-full gap-8'>
-				{(album.title || album.description) && <div className='flex flex-col w-3/12 gap-2 text-neutral-dark-3 dark:text-neutral-light-1'>
+		<section className="flex flex-col gap-4 mx-2 my-4 sm:mx-6 sm:my-6 lg:mx-8">
+			<div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
+				{hasSidebar && (
+					<div className="flex flex-col w-full lg:w-3/12 gap-2 text-neutral-dark-3">
+						{album.title && <h2 className="font-sans text-lg font-semibold">{album.title}</h2>}
+						{album.description && <p className="text-sm sm:text-base text-neutral-dark-2 text-pretty">{album.description}</p>}
+					</div>
+				)}
+				<div className="flex flex-col flex-1 w-full gap-4">
+					{album?.images?.map((item) => {
+						const file = typeof item.image !== 'number' ? (item.image as Media | null) : null;
+						const mediaUrl = getMediaUrl(file?.filename);
+						const mimeType = file?.mimeType ?? '';
+						const isVideo = mimeType === 'mp4' || mimeType.startsWith('video/');
 
-					{album.title && <div>{album.title}</div>}
-					{album.description && <div>{album.description}</div>}
-				</div>}
-				<div className='flex flex-col flex-1 w-full h-full gap-4'>
-					{album?.images?.map((image) => {
+						let content: ReactNode = null;
 
-						const file = image.image as Media
-						const description = image.description
-						const src = "/api/media/file/" + file?.filename!
-						const img = image.image as Media
-						const ext = img && img!.mimeType && img!.mimeType;
-
-						const content = ext !== 'mp4' ? (
-							!!image.iframe ? (
-								<iframe src={image.iframe} className='w-full border h-[914px]'></iframe>
-							) : (
+						if (isVideo && mediaUrl) {
+							content = (
+								<video
+									autoPlay
+									loop
+									muted
+									playsInline
+									className="object-cover w-full h-full"
+								>
+									<source src={mediaUrl} type={mimeType === 'mp4' ? 'video/mp4' : mimeType} />
+								</video>
+							);
+						} else if (item.iframe) {
+							content = (
+								<iframe
+									src={item.iframe}
+									title={album.title ? `Prévia de ${album.title}` : 'Prévia do projeto'}
+									className="w-full border-0 h-[480px] sm:h-[680px] lg:h-[820px]"
+								/>
+							);
+						} else if (mediaUrl) {
+							content = (
 								<Image
-									loader={imageLoader}
-									src={src}
-									alt={description || ''}
+									src={mediaUrl}
+									alt={item.description || album.title || ''}
 									width={1920}
 									height={914}
-									style={{ objectFit: 'contain' }}
-									className={'w-full h-full'}
+									sizes="(max-width: 1024px) 100vw, 75vw"
+									className="w-full h-auto object-contain"
 								/>
-							)
-						) : (
-							<video
-								autoPlay
-								loop
-								muted
-								className={'object-cover w-full h-full'}
-								style={{ height: '100%' }}
-							>
-								<source src={src} type="video/mp4" />
-							</video>
-						);
+							);
+						}
+
+						if (!content) {
+							return null;
+						}
 
 						return (
-							<div key={image.id} className={'flex flex-col gap-2 mb-4'}>
-								{image.urlMock ? (
-									<Mockup url={image.urlMock}>{content}</Mockup>
+							<div key={item.id} className="flex flex-col gap-2 mb-4">
+								{item.urlMock ? (
+									<Mockup url={item.urlMock}>{content}</Mockup>
 								) : (
 									content
 								)}
 							</div>
-						)
+						);
 					})}
 				</div>
 			</div>
-		</div>
-	)
-}
+		</section>
+	);
+};
 
 export default Album

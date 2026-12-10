@@ -35,6 +35,7 @@ export async function getAllWorkCards() {
 		collection: "works",
 		sort: "order",
 		depth: 1,
+		limit: 100,
 	});
 
 	return dataWork.docs.map(mapWorkToRowCard);
@@ -46,6 +47,7 @@ export async function getWorkCardsByCategorySlug(categorySlug: string) {
 		collection: "works",
 		sort: "order",
 		depth: 1,
+		limit: 100,
 	});
 
 	return worksResult.docs
@@ -84,6 +86,7 @@ export async function getAlbumsByWorkId(workId: number): Promise<Gallery[]> {
 	const albumsResult = await payload.find({
 		collection: "gallery",
 		depth: 1,
+		limit: 100,
 	});
 
 	return albumsResult.docs.filter((album) => {

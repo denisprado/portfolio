@@ -1,13 +1,12 @@
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Metadata } from 'next'
 import { Header } from "@components/header"
+import { MotionProvider } from "@components/motion-provider"
 import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import React from "react"
-import { MenuContextProvider } from "./context/menu"
 import { Analytics } from "@vercel/analytics/react"
 
 import './globals.css'
-import { SubMenuContextProvider } from "./context/submenu"
 
 const instrumentSans = Instrument_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-instrument-sans', adjustFontFallback: false })
 const instrumentSerif = Instrument_Serif({
@@ -39,21 +38,22 @@ export default function RootLayout({
 }: {
 	children: React.ReactNode
 }) {
-
-
 	return (
-		<html lang="en" suppressHydrationWarning className={`${instrumentSans.className} ${instrumentSerif.variable} ${instrumentSerifItalic.variable} dark:bg-neutral-dark-1 bg-primary`} >
-			<head />
-			<body >
-				{/* <ThemeProvider attribute="class"> */}
-				<MenuContextProvider>
-					<SubMenuContextProvider>
-						<Header />
+		<html lang="pt-BR" suppressHydrationWarning className={`${instrumentSans.className} ${instrumentSerif.variable} ${instrumentSerifItalic.variable} bg-primary`} >
+			<body>
+				<MotionProvider>
+					<a
+						href="#main-content"
+						className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+					>
+						Pular para o conteúdo
+					</a>
+					<Header />
+					<main id="main-content">
 						{children}
-						<SpeedInsights />
-					</SubMenuContextProvider>
-				</MenuContextProvider>
-				{/* </ThemeProvider> */}
+					</main>
+					<SpeedInsights />
+				</MotionProvider>
 				<Analytics />
 			</body>
 		</html>

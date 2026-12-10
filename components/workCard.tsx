@@ -1,10 +1,9 @@
+import { getMediaUrl } from '@/app/helpers/media';
 import Image from 'next/image';
-import imageLoader from '@/app/helpers/loader';
 import Link from 'next/link';
 
 import { Media, WorksCategory } from '@/payload-types';
 import { ReactElement } from 'react';
-import classNames from 'classnames';
 
 export type RowCardProps = {
 	id: number,
@@ -15,65 +14,76 @@ export type RowCardProps = {
 	color?: string,
 	thumbnail?: Media | null | number,
 	category?: WorksCategory | number,
-	// clients?: ClientsProps | null,
 	url?: string | null,
 }
 
 type CardsProps = { cards: RowCardProps[] }
 
 function FinalRow({ children, card }: { children: ReactElement, card: RowCardProps }) {
-	return card.slug ? <Link href={`/trabalho/${card.slug}`}>{children}</Link> : <>{children}</>
+	return card.slug ? (
+		<Link
+			href={`/trabalho/${card.slug}`}
+			className="block rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-light-1"
+		>
+			{children}
+		</Link>
+	) : (
+		<>{children}</>
+	)
 }
 
-
-
 const WorkCard = ({ cards }: CardsProps) => {
-	return <div className={classNames(`grid w-full gap-10 px-20 py-14 dark:bg-neutral-dark-2 bg-neutral-light-1 grid-cols-10`)}>
-		{cards &&
-			cards?.map((card) => {
-				const image = typeof card.thumbnail! !== 'number' && card.thumbnail?.filename !== undefined ? card.thumbnail?.filename! : '/'
-				const categoryTitle = typeof card.category === 'object' ? (card.category as WorksCategory).title : undefined;
-				return (
-					<div key={card.id} className='relative col-span-2'>
-						<FinalRow card={card}>
-							<div className='flex-wrap items-start justify-start gap-4 rounded-3xl dark:text-neutral-light-2 group'>
-								<div className='relative overflow-hidden transition-all duration-300 ease-in-out transform border rounded-3xl border-primary group-hover:scale-110'>
-									{card.thumbnail! && (
-										<div
-											className={`relative size-full aspect-square rounded-3xl overflow-hidden`}
-										>
-											{card && card.thumbnail && (
+	return (
+		<div className="grid w-full gap-6 lg:gap-8 px-6 sm:px-12 lg:px-20 py-10 lg:py-14 bg-neutral-light-1 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+			{cards &&
+				cards.map((card) => {
+					const filename = typeof card.thumbnail !== 'number' ? card.thumbnail?.filename : undefined;
+					const imageUrl = getMediaUrl(filename);
+					const categoryTitle = typeof card.category === 'object' ? (card.category as WorksCategory).title : undefined;
+
+					return (
+						<article key={card.id} className="relative">
+							<FinalRow card={card}>
+								<div className="group relative overflow-hidden rounded-3xl border border-primary/40 bg-white shadow-sm">
+									<div className="relative size-full aspect-square overflow-hidden rounded-3xl">
+										{imageUrl ? (
+											<Image
+												src={imageUrl}
+												fill
+												sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+												alt={card.title ?? ''}
+												className="object-cover object-left-top transition-transform duration-300 ease-out group-hover:scale-105"
+											/>
+										) : (
+											<div className="flex items-center justify-center size-full bg-secondary">
 												<Image
-													loader={imageLoader}
-													src={image}
-													fill
-													alt={card!.title!}
-													className={`absolute object-cover object-left-top`}
+													src="/images/logo-signal.svg"
+													width={140}
+													height={140}
+													alt={card.title ?? ''}
 												/>
-											)}
-										</div>
-									)}
-									{!card.thumbnail! && (
-										<div className='flex items-center justify-center size-full bg-secondary aspect-square rounded-3xl'>
-											<Image loader={imageLoader} src={'/images/logo-signal.svg'} width={180} height={180} alt="" />
-										</div>
-									)}
-									<div className='absolute inset-0 flex flex-col justify-end p-4 transition-opacity duration-300 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100'>
-										{card.title && (
-											<h3 className={`${card.color} text-xl font-medium font-sans text-white`}>
-												{card.title}
-											</h3>
+											</div>
 										)}
-										{categoryTitle && <span className='bg-white text-primary text-xs font-medium mt-2 px-1.5 py-0.5 rounded self-start'>{categoryTitle}</span>}
+									</div>
+									<div className="absolute inset-0 flex flex-col justify-end p-5 bg-gradient-to-t from-black/85 via-black/40 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
+										{card.title && (
+											<h2 className="text-xl font-medium font-sans text-white">
+												{card.title}
+											</h2>
+										)}
+										{categoryTitle && (
+											<span className="bg-white text-primary text-xs font-semibold mt-2 px-2 py-0.5 rounded self-start">
+												{categoryTitle}
+											</span>
+										)}
 									</div>
 								</div>
-							</div>
-						</FinalRow>
-					</div>
-				);
-			})}
-	</div>
+							</FinalRow>
+						</article>
+					);
+				})}
+		</div>
+	);
 }
 
 export default WorkCard
-

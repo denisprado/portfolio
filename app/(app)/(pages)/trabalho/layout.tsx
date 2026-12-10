@@ -6,18 +6,13 @@ export default async function WorkLayout({
 }: {
 	children: React.ReactNode
 }) {
-
-
-
 	return (
-		<PageWrapper className="overflow-hidden">
-			<Container className="flex flex-col w-full bg-white dark:bg-neutral-dark-2">
-
+		<PageWrapper className="overflow-x-clip bg-white">
+			<Container className="flex flex-col w-full bg-white">
 				{children}
 			</Container>
 		</PageWrapper>
 	);
 }
-
 
 export const revalidate = 60;

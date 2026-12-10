@@ -30,7 +30,7 @@
     --primary-foreground: 220 9% 94%;
 
     --secondary: 222 47% 81%;
-    --secondary-foreground: 220 9% 94%;
+    --secondary-foreground: 240 4% 23%;
 
     --accent: 175 80% 40%;
     --accent-foreground: 220 9% 94%;
@@ -50,32 +50,31 @@
     --neutral-dark-1: 233 6% 29%;
     --neutral-light-3: 214 4% 65%;
     --neutral-light-2: 216 5% 79%;
-    --neutral-light-1: 217 40% 90%;
+    --neutral-light-1: 220 9% 94%;
   }
 
   .dark,
   [data-theme="dark"] {
-    --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
+    --background: 240 5% 15%;
+    --foreground: 220 9% 94%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 240 5% 22%;
+    --muted-foreground: 216 5% 79%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
+    --popover: 240 5% 18%;
+    --popover-foreground: 220 9% 94%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
+    --card: 240 5% 18%;
+    --card-foreground: 220 9% 94%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 233 6% 29%;
+    --input: 233 6% 29%;
 
     --primary: 220 42% 52%;
     --primary-foreground: 220 9% 94%;
 
     --secondary: 222 47% 81%;
-    --secondary-hash: #b8c5e5;
-    --secondary-foreground: 220 9% 94%;
+    --secondary-foreground: 240 4% 23%;
 
     --accent: 175 80% 40%;
     --accent-foreground: 220 9% 94%;
@@ -106,6 +105,20 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  ::selection {
+    background-color: hsl(var(--primary) / 0.2);
+    color: hsl(var(--foreground));
+  }
+  input,
+  textarea {
+    caret-color: hsl(var(--primary));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 

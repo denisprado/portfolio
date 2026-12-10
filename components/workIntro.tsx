@@ -9,7 +9,8 @@ const WorkIntro = async () => {
 
 	const dataCategories = await payload.find({
 		collection: 'worksCategory',
-		sort: 'id'
+		sort: 'id',
+		limit: 100,
 	})
 	const categories = dataCategories.docs
 	const menuCategoriesItems = categories
@@ -25,15 +26,14 @@ const WorkIntro = async () => {
 
 	return (
 		<>
-			<div className="relative flex justify-center w-full mt-8 mb-8 ">
-				<p className="z-10 w-full p-10 font-serif font-light text-center text-7xl text-neutral-dark-3 dark:text-neutral-light-1">
+			<div className="relative flex justify-center w-full mt-4 sm:mt-8 mb-4 sm:mb-8">
+				<h1 className="z-10 w-full max-w-5xl px-6 py-6 sm:p-10 font-serif font-light text-center text-3xl sm:text-5xl lg:text-6xl leading-tight text-neutral-dark-3 text-balance">
 					Criamos trabalhos bonitos, funcionais e com tecnologias avançadas que elevam e unificam as experiências em todas as superfícies da marca.
-				</p>
+				</h1>
 			</div>
 
-
-			<div className={'flex flex-row items-center gap-4 px-10 py-8 justify-center'}>
-				<p className="text-sm uppercase">Filtros:</p>
+			<div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 px-6 sm:px-10 py-6 justify-center">
+				<p className="text-sm font-medium uppercase text-neutral-dark-2">Filtros:</p>
 				<SubMenuItems items={menuCategoriesItems} />
 			</div>
 		</>

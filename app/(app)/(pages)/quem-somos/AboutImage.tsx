@@ -1,9 +1,14 @@
-'use client'
 import Image from "next/image";
-import { useTheme } from "next-themes";
-import imageLoader from "@/app/helpers/loader";
 
 export const AboutImage = () => {
-	const { resolvedTheme: theme } = useTheme();
-	return <Image loader={imageLoader} src={`./images/logo-quem-somos${theme === 'dark' ? '-dark' : ''}.svg`} alt="" width={860 * 2} height={157 * 2} className="object-contain" />;
+	return (
+		<Image
+			src="/images/logo-quem-somos.svg"
+			alt="Platô Development"
+			width={860}
+			height={157}
+			priority
+			className="w-full max-w-xl h-auto object-contain"
+		/>
+	);
 };
