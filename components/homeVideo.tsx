@@ -35,6 +35,7 @@ export default function HomeHeroMedia({
 	const videoRef = useRef<HTMLVideoElement | null>(null);
 	const hasAnnouncedReadyRef = useRef(false);
 	const [isVideoReady, setIsVideoReady] = useState(false);
+	const [hasVideoError, setHasVideoError] = useState(false);
 	const [isPaused, setIsPaused] = useState(false);
 	const prefersReducedMotion = useSyncExternalStore(
 		subscribeReducedMotion,
@@ -84,7 +85,7 @@ export default function HomeHeroMedia({
 				sizes="100vw"
 				className="absolute inset-0 object-cover"
 			/>
-			{showVideo && (
+			{showVideo && !hasVideoError && (
 				<video
 					ref={videoRef}
 					autoPlay
@@ -103,6 +104,7 @@ export default function HomeHeroMedia({
 					onCanPlay={handleReady}
 					onLoadedData={handleReady}
 					onPlaying={handleReady}
+					onError={() => setHasVideoError(true)}
 					poster={poster}
 				>
 					<source src={src} type="video/mp4" />
@@ -111,7 +113,7 @@ export default function HomeHeroMedia({
 			<div className="pointer-events-none absolute inset-0 bg-black/20" />
 			<div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-primary via-primary/80 to-transparent" />
 
-			{showVideo && isVideoReady && (
+			{showVideo && isVideoReady && !hasVideoError && (
 				<button
 					type="button"
 					onClick={togglePlayback}

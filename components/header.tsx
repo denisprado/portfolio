@@ -10,12 +10,15 @@ import { Container } from "./container";
 import { MenuItems, type NavItemProps } from "./menu";
 
 const items: NavItemProps[] = [
-	{ href: "/", label: "home" },
 	{ href: "/quem-somos", label: "quem somos" },
 	{ href: "/servicos", label: "serviços" },
 	{ href: "/trabalho", label: "trabalho" },
-	{ href: "/shop", label: "loja" },
-	{ href: "/contato", label: "contato", icon: <FaEnvelope size={18} aria-hidden="true" /> },
+	{ href: "/contato", label: "contato", icon: <FaEnvelope size={14} aria-hidden="true" />, isPrimary: true },
+];
+
+const mobileItems: NavItemProps[] = [
+	{ href: "/", label: "início" },
+	...items,
 ];
 
 export const Header = () => {
@@ -23,8 +26,7 @@ export const Header = () => {
 	const [openPath, setOpenPath] = useState<string | null>(null);
 	const path = usePathname();
 	const mobileOpen = openPath === path;
-	const isImagePage = path === '/' || path === '/contato';
-	const mobileItems = items.filter((item) => item.label !== 'home');
+	const isImagePage = path === '/';
 
 	useEffect(() => {
 		if (!mobileOpen) {
@@ -44,6 +46,7 @@ export const Header = () => {
 			<Container className={classNames("z-50 flex flex-row items-center justify-between w-full", { 'absolute inset-x-0 top-0': isImagePage })}>
 				<Link
 					href="/"
+					aria-label="Platô Development — Início"
 					className={classNames(
 						"h-16 flex items-center shrink-0 px-4 sm:px-6 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-sm",
 						{
@@ -89,46 +92,54 @@ export const Header = () => {
 			</Container>
 
 			{mobileOpen && (
-				<div
-					id="mobile-nav"
-					className={classNames(
-						"md:hidden z-50 w-full px-4 pb-4 pt-2 shadow-lg",
-						{
-							"fixed inset-x-0 top-16 bg-primary text-white border-t border-white/15": isImagePage,
-							"relative bg-white text-neutral-dark-3 border-b border-border": !isImagePage,
-						}
-					)}
-				>
-					<ul className="flex flex-col gap-1.5">
-						{mobileItems.map((item) => {
-							const isCurrent =
-								path === item.href ||
-								(item.href === '/trabalho' && path.startsWith('/trabalho'));
+				<>
+					<div
+						aria-hidden="true"
+						onClick={() => setOpenPath(null)}
+						className="md:hidden fixed inset-0 top-16 z-40 bg-black/40 backdrop-blur-[2px]"
+					/>
+					<div
+						id="mobile-nav"
+						className={classNames(
+							"md:hidden fixed inset-x-0 top-16 z-50 w-full px-4 pb-5 pt-3 shadow-xl",
+							{
+								"bg-primary text-white border-t border-white/15": isImagePage,
+								"bg-white text-neutral-dark-3 border-b border-border": !isImagePage,
+							}
+						)}
+					>
+						<ul className="flex flex-col gap-1.5">
+							{mobileItems.map((item) => {
+								const isCurrent =
+									path === item.href ||
+									(item.href === '/trabalho' && path.startsWith('/trabalho'));
 
-							return (
-								<li key={item.href}>
-									<Link
-										href={item.href}
-										aria-current={isCurrent ? 'page' : undefined}
-										onClick={() => setOpenPath(null)}
-										className={classNames(
-											"flex items-center justify-between w-full min-h-[44px] px-4 py-2.5 rounded-lg font-sans text-sm font-semibold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2",
-											{
-												"bg-white text-primary": isImagePage && isCurrent,
-												"text-white hover:bg-white/15 focus-visible:ring-white": isImagePage && !isCurrent,
-												"bg-primary text-white": !isImagePage && isCurrent,
-												"text-neutral-dark-3 hover:bg-neutral-light-1 focus-visible:ring-primary": !isImagePage && !isCurrent,
-											}
-										)}
-									>
-										<span>{item.label}</span>
-										{item.icon}
-									</Link>
-								</li>
-							);
-						})}
-					</ul>
-				</div>
+								return (
+									<li key={item.href}>
+										<Link
+											href={item.href}
+											aria-current={isCurrent ? 'page' : undefined}
+											onClick={() => setOpenPath(null)}
+											className={classNames(
+												"flex items-center justify-between w-full min-h-[44px] px-4 py-2.5 rounded-lg font-sans text-sm font-semibold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2",
+												{
+													"bg-white text-primary": isImagePage && isCurrent,
+													"bg-white/15 text-white hover:bg-white/25 focus-visible:ring-white": isImagePage && !isCurrent && item.isPrimary,
+													"text-white hover:bg-white/15 focus-visible:ring-white": isImagePage && !isCurrent && !item.isPrimary,
+													"bg-primary text-white": !isImagePage && (isCurrent || item.isPrimary),
+													"text-neutral-dark-3 hover:bg-neutral-light-1 focus-visible:ring-primary": !isImagePage && !isCurrent && !item.isPrimary,
+												}
+											)}
+										>
+											<span>{item.label}</span>
+											{item.icon}
+										</Link>
+									</li>
+								);
+							})}
+						</ul>
+					</div>
+				</>
 			)}
 		</header>
 	);

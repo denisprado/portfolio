@@ -1,5 +1,6 @@
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Metadata } from 'next'
+import Footer from "@components/footer"
 import { Header } from "@components/header"
 import { MotionProvider } from "@components/motion-provider"
 import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
@@ -8,22 +9,21 @@ import { Analytics } from "@vercel/analytics/react"
 
 import './globals.css'
 
-const instrumentSans = Instrument_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-instrument-sans', adjustFontFallback: false })
+const instrumentSans = Instrument_Sans({
+	subsets: ['latin'],
+	display: 'swap',
+	variable: '--font-instrument-sans',
+	adjustFontFallback: false,
+})
+
 const instrumentSerif = Instrument_Serif({
 	subsets: ['latin'],
 	display: 'swap',
 	variable: '--font-instrument-serif',
 	weight: "400",
-	adjustFontFallback: false
-});
-
-const instrumentSerifItalic = Instrument_Serif({
-	subsets: ['latin'],
-	display: 'swap',
-	variable: '--font-instrument-italic',
-	weight: "400", style: 'italic', adjustFontFallback: false
-});
-
+	style: ['normal', 'italic'],
+	adjustFontFallback: false,
+})
 
 export const metadata: Metadata = {
 	title: 'Platô Development',
@@ -39,7 +39,11 @@ export default function RootLayout({
 	children: React.ReactNode
 }) {
 	return (
-		<html lang="pt-BR" suppressHydrationWarning className={`${instrumentSans.className} ${instrumentSerif.variable} ${instrumentSerifItalic.variable} bg-primary`} >
+		<html
+			lang="pt-BR"
+			suppressHydrationWarning
+			className={`${instrumentSans.className} ${instrumentSans.variable} ${instrumentSerif.variable} bg-primary`}
+		>
 			<body>
 				<MotionProvider>
 					<a
@@ -52,6 +56,7 @@ export default function RootLayout({
 					<main id="main-content">
 						{children}
 					</main>
+					<Footer />
 					<SpeedInsights />
 				</MotionProvider>
 				<Analytics />

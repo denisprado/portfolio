@@ -21,7 +21,6 @@ const config = {
 			fontFamily: {
 				sans: ["var(--font-instrument-sans)"],
 				serif: ["var(--font-instrument-serif)"],
-				italic: ["var(--font-instrument-italic)"],
 			},
 			minHeight: {
 				screenHeightWithoutHeader: "calc(100vh - 64px)",

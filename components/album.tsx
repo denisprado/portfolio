@@ -1,5 +1,6 @@
 import { getMediaUrl } from '@/app/helpers/media';
 import { Gallery, Media } from '@/payload-types';
+import { ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ReactNode } from 'react';
@@ -17,9 +18,13 @@ const Mockup = ({ children, url }: { children: ReactNode; url: string }) => {
 					href={url}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="inline-flex min-h-[36px] flex-1 items-center truncate rounded-md border border-border bg-white px-3 py-1.5 text-xs sm:text-sm text-neutral-dark-2 hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+					className="inline-flex min-h-[36px] flex-1 items-center justify-between gap-2 truncate rounded-md border border-border bg-white px-3 py-1.5 text-xs sm:text-sm text-neutral-dark-2 hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
 				>
 					<span className="truncate">{url}</span>
+					<span className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
+						<span className="hidden sm:inline">Abrir site</span>
+						<ExternalLink size={14} aria-hidden="true" />
+					</span>
 				</Link>
 			</div>
 			<div className="relative flex w-full items-start justify-start bg-white">
@@ -29,7 +34,13 @@ const Mockup = ({ children, url }: { children: ReactNode; url: string }) => {
 	);
 };
 
-const Album = ({ album }: { album: Gallery }) => {
+interface AlbumProps {
+	album: Gallery;
+	fallbackImageUrl?: string | null;
+	workTitle?: string;
+}
+
+const Album = ({ album, fallbackImageUrl, workTitle }: AlbumProps) => {
 	const hasSidebar = Boolean(album.title || album.description);
 
 	return (
@@ -47,6 +58,9 @@ const Album = ({ album }: { album: Gallery }) => {
 						const mediaUrl = getMediaUrl(file?.filename);
 						const mimeType = file?.mimeType ?? '';
 						const isVideo = mimeType === 'mp4' || mimeType.startsWith('video/');
+						const isTrustedEmbed = Boolean(item.iframe && item.iframe.includes('figma.com/embed'));
+						const displayImageUrl = mediaUrl || fallbackImageUrl;
+						const mockUrl = item.urlMock || (!isTrustedEmbed ? item.iframe : null);
 
 						let content: ReactNode = null;
 
@@ -62,23 +76,23 @@ const Album = ({ album }: { album: Gallery }) => {
 									<source src={mediaUrl} type={mimeType === 'mp4' ? 'video/mp4' : mimeType} />
 								</video>
 							);
-						} else if (item.iframe) {
+						} else if (isTrustedEmbed && item.iframe) {
 							content = (
 								<iframe
 									src={item.iframe}
-									title={album.title ? `Prévia de ${album.title}` : 'Prévia do projeto'}
+									title={album.title ? `Prévia de ${album.title}` : `Prévia de ${workTitle || 'projeto'}`}
 									className="w-full border-0 h-[480px] sm:h-[680px] lg:h-[820px]"
 								/>
 							);
-						} else if (mediaUrl) {
+						} else if (displayImageUrl) {
 							content = (
 								<Image
-									src={mediaUrl}
-									alt={item.description || album.title || ''}
+									src={displayImageUrl}
+									alt={item.description || album.title || workTitle || ''}
 									width={1920}
-									height={914}
+									height={1080}
 									sizes="(max-width: 1024px) 100vw, 75vw"
-									className="w-full h-auto object-contain"
+									className="w-full h-auto object-cover object-top"
 								/>
 							);
 						}
@@ -89,8 +103,8 @@ const Album = ({ album }: { album: Gallery }) => {
 
 						return (
 							<div key={item.id} className="flex flex-col gap-2 mb-4">
-								{item.urlMock ? (
-									<Mockup url={item.urlMock}>{content}</Mockup>
+								{mockUrl ? (
+									<Mockup url={mockUrl}>{content}</Mockup>
 								) : (
 									content
 								)}

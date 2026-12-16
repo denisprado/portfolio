@@ -1,30 +1,72 @@
+import { getMediaUrl } from '@/app/helpers/media';
 import ContactForm from '@/components/contact';
-import { Container } from '@/components/container';
+import { PageWrapper } from '@/components/page-wrapper';
+import configPromise from '@payload-config';
+import { Mail } from 'lucide-react';
 import Image from 'next/image';
+import { getPayload } from 'payload';
 
-const ContatoPage = () => {
+export const revalidate = 60;
+
+export default async function ContatoPage() {
+	const payload = await getPayload({ config: configPromise });
+	const member = (await payload.find({ collection: 'members', limit: 1 })).docs[0];
+	const avatarFilename = member && typeof member.image !== 'number' ? member.image?.filename : undefined;
+	const avatarUrl = getMediaUrl(avatarFilename);
+
 	return (
-		<section className="relative min-h-[100dvh] w-full overflow-x-clip bg-neutral-dark-3">
-			<Image
-				src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
-				alt=""
-				fill
-				priority
-				quality={80}
-				sizes="100vw"
-				className="z-0 object-cover opacity-40"
-			/>
-			<div className="pointer-events-none absolute inset-0 z-0 bg-black/30" />
-			<Container className="relative z-10 flex flex-col w-full px-6 pt-28 pb-16 sm:px-10">
-				<div className="flex justify-center w-full mb-8">
-					<h1 className="w-full max-w-3xl font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-center text-white text-balance">
-						Como podemos te ajudar?
-					</h1>
-				</div>
-				<ContactForm />
-			</Container>
-		</section>
-	);
-};
+		<PageWrapper className="bg-neutral-light-1">
+			<section className="mx-auto max-w-7xl px-6 sm:px-12 lg:px-20 py-14 sm:py-20">
+				<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+					<div className="lg:col-span-5 flex flex-col gap-6">
+						<h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-neutral-dark-3 text-balance">
+							Vamos conversar sobre o seu projeto.
+						</h1>
+						<p className="max-w-[65ch] text-base sm:text-lg leading-relaxed text-neutral-dark-2 text-pretty">
+							Respondemos em até 24h úteis, diretamente com quem vai projetar e construir sua solução.
+						</p>
 
-export default ContatoPage;
+						<div className="pt-2">
+							<p className="text-xs font-semibold uppercase tracking-wider text-neutral-dark-1 mb-1">
+								Canal direto
+							</p>
+							<a
+								href="mailto:contato@plato.dev.br"
+								className="inline-flex min-h-[44px] items-center gap-2.5 text-base font-semibold text-primary hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+							>
+								<Mail size={18} aria-hidden="true" />
+								<span>contato@plato.dev.br</span>
+							</a>
+						</div>
+
+						<div className="flex items-center gap-4 border-t border-border pt-6 mt-2">
+							{avatarUrl && (
+								<div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-border bg-white">
+									<Image
+										src={avatarUrl}
+										fill
+										sizes="56px"
+										alt={member?.title ?? 'Denis Forigo'}
+										className="object-cover"
+									/>
+								</div>
+							)}
+							<div>
+								<p className="font-sans text-base font-semibold text-neutral-dark-3">
+									{member?.title ?? 'Denis Forigo'}
+								</p>
+								<p className="text-sm text-neutral-dark-2">
+									Design &amp; Desenvolvimento Fullstack
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<div className="lg:col-span-7">
+						<ContactForm />
+					</div>
+				</div>
+			</section>
+		</PageWrapper>
+	);
+}

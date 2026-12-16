@@ -11,7 +11,7 @@ export default function BreadcrumbNav({ title }: { title: string }) {
 						className="inline-flex items-center gap-1.5 min-h-[44px] px-1.5 rounded hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
 					>
 						<Home size={16} aria-hidden="true" />
-						<span>Home</span>
+						<span>Início</span>
 					</Link>
 				</li>
 				<li aria-hidden="true" className="text-neutral-dark-1/60">

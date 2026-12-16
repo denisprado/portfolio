@@ -6,7 +6,7 @@ import { getPayload } from "payload";
 
 const getPayloadClient = () => getPayload({ config: configPromise });
 
-const getCategoryValue = (category: Work["category"]): WorksCategory | undefined => {
+export const getCategoryValue = (category: Work["category"]): WorksCategory | undefined => {
 	if (!category || typeof category === "number") {
 		return undefined;
 	}
@@ -39,6 +39,22 @@ export async function getAllWorkCards() {
 	});
 
 	return dataWork.docs.map(mapWorkToRowCard);
+}
+
+export async function getFeaturedWorkCards(count = 3) {
+	const allCards = await getAllWorkCards();
+	return allCards.slice(0, count);
+}
+
+export async function getCategoryBySlug(categorySlug: string): Promise<WorksCategory | null> {
+	const payload = await getPayloadClient();
+	const result = await payload.find({
+		collection: "worksCategory",
+		sort: "id",
+		limit: 100,
+	});
+
+	return result.docs.find((cat) => getCategorySlug(cat) === categorySlug) ?? null;
 }
 
 export async function getWorkCardsByCategorySlug(categorySlug: string) {
@@ -79,6 +95,20 @@ export async function getWorkBySlug(slug: string) {
 	});
 
 	return fallbackResult.docs.find((work) => getWorkSlug(work) === slug) ?? null;
+}
+
+export async function getNextWorkById(workId: number): Promise<RowCardProps | null> {
+	const allWorks = await getAllWorkCards();
+	if (allWorks.length <= 1) {
+		return null;
+	}
+
+	const currentIndex = allWorks.findIndex((work) => work.id === workId);
+	if (currentIndex === -1) {
+		return allWorks[0];
+	}
+
+	return allWorks[(currentIndex + 1) % allWorks.length];
 }
 
 export async function getAlbumsByWorkId(workId: number): Promise<Gallery[]> {
