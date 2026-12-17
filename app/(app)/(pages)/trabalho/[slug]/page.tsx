@@ -1,10 +1,10 @@
+import type { Metadata } from "next";
 import { getMediaUrl } from "@/app/helpers/media";
 import Albums from "@/components/albums";
 import Breadcrumb from "@/components/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { getAlbumsByWorkId, getCategoryValue, getNextWorkById, getWorkBySlug } from "@/lib/works";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -49,12 +49,14 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
 
 	return (
 		<div className="flex flex-col w-full bg-neutral-light-1/70">
-			<div className="px-6 py-2 bg-white border-b border-neutral-light-3">
-				<Breadcrumb title={data.title ?? ''} />
+			<div className="bg-white border-b border-border px-6 sm:px-12 lg:px-20 py-1.5">
+				<div className="mx-auto max-w-7xl">
+					<Breadcrumb title={data.title ?? ''} />
+				</div>
 			</div>
 
-			<div className="px-4 sm:px-8 pb-12">
-				<div className="container px-4 sm:px-8 my-10 sm:my-16 lg:my-20">
+			<div className="px-6 sm:px-12 lg:px-20 pb-14">
+				<div className="mx-auto max-w-7xl my-10 sm:my-14 lg:my-16">
 					<h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-neutral-dark-3 text-balance">
 						{data.title}
 					</h1>
@@ -128,8 +130,10 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
 						<p className="text-base text-neutral-dark-2">
 							Tem um projeto parecido?
 						</p>
-						<Button asChild className="bg-primary text-white border-primary hover:bg-primary/90 w-fit">
-							<Link href="/contato">Fale conosco</Link>
+						<Button asChild variant="default" className="w-fit">
+							<Link href={`/contato?projeto=${encodeURIComponent(data.title ?? '')}`}>
+								Fale conosco
+							</Link>
 						</Button>
 					</div>
 				</div>

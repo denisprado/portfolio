@@ -1,5 +1,5 @@
+import type { Metadata } from "next";
 import { getMediaUrl } from "@/app/helpers/media";
-import { Container } from "@/components/container";
 import { PageWrapper } from "@/components/page-wrapper";
 import { Button } from "@/components/ui/button";
 import configPromise from '@payload-config'
@@ -8,21 +8,28 @@ import Link from "next/link";
 import { getPayload } from 'payload'
 import { AboutImage } from "./AboutImage";
 
+export const metadata: Metadata = {
+	title: 'Quem somos · Platô Development',
+	description: 'Conheça a Platô Development, estúdio independente de design e desenvolvimento web liderado por Denis Forigo.',
+};
+
 export default async function About() {
 	const payload = await getPayload({ config: configPromise })
 	const members = (await payload.find({ collection: 'members', limit: 100 })).docs
 
 	return (
 		<PageWrapper className="bg-white">
-			<Container className="flex flex-col w-full lg:w-5/6 xl:w-4/6 gap-8 sm:gap-12 px-6 sm:px-12 lg:px-24 py-12 lg:py-16 mx-0 bg-white">
-				<AboutImage />
-				<h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl leading-snug text-neutral-dark-3 max-w-[65ch] text-pretty">
-					A Platô é o estúdio independente de design e desenvolvimento web liderado por Denis Forigo. Combinamos engenharia fullstack e design <i>centrado no humano</i> para criar experiências digitais sob medida.
-				</h1>
-			</Container>
+			<section className="w-full bg-white py-12 lg:py-16 px-6 sm:px-12 lg:px-20">
+				<div className="mx-auto max-w-7xl flex flex-col gap-8 sm:gap-12">
+					<AboutImage />
+					<h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl leading-snug text-neutral-dark-3 max-w-[65ch] text-pretty">
+						A Platô é o estúdio independente de design e desenvolvimento web liderado por Denis Forigo. Combinamos engenharia fullstack e design <i>centrado no humano</i> para criar experiências digitais sob medida.
+					</h1>
+				</div>
+			</section>
 
-			<section className="w-full bg-neutral-light-1 py-12 sm:py-20 px-6 sm:px-12 lg:px-24">
-				<div className="mx-auto max-w-6xl flex flex-col gap-12">
+			<section className="w-full bg-neutral-light-1 py-12 sm:py-20 px-6 sm:px-12 lg:px-20">
+				<div className="mx-auto max-w-7xl flex flex-col gap-12">
 					{members.map((member) => {
 						const filename = typeof member.image !== 'number' ? member.image?.filename : undefined;
 						const imageUrl = getMediaUrl(filename);
@@ -75,8 +82,8 @@ export default async function About() {
 				</div>
 			</section>
 
-			<section className="w-full border-t border-border bg-white py-14 sm:py-16 px-6 sm:px-12 lg:px-24">
-				<div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+			<section className="w-full border-t border-border bg-white py-14 sm:py-16 px-6 sm:px-12 lg:px-20">
+				<div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
 					<div>
 						<h2 className="font-serif text-3xl sm:text-4xl text-neutral-dark-3 text-balance">
 							Vamos tirar sua ideia do papel?
@@ -85,7 +92,7 @@ export default async function About() {
 							Conte o que você precisa e alinhamos escopo, prazos e arquitetura diretamente.
 						</p>
 					</div>
-					<Button asChild className="bg-primary text-white border-primary hover:bg-primary/90 shrink-0">
+					<Button asChild variant="default" className="shrink-0">
 						<Link href="/contato">Falar com Denis</Link>
 					</Button>
 				</div>

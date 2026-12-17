@@ -19,7 +19,7 @@ export default function Footer() {
 					<div className="md:col-span-5 flex flex-col gap-4">
 						<Link
 							href="/"
-							className="inline-flex w-fit items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-dark-3"
+							className="inline-flex min-h-[44px] w-fit items-center py-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-dark-3"
 						>
 							<Image
 								src="/images/logo-home.svg"

@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { PageWrapper } from "@/components/page-wrapper";
 import { ExternalLink } from "lucide-react";
+
+export const metadata: Metadata = {
+	title: 'Loja · Platô Development',
+	description: 'Artes e produtos autorais da Platô na Colab55.',
+};
 
 export default async function Shop() {
 	return (

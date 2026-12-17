@@ -29,7 +29,7 @@ export default async function Home() {
 
 				<Container className="relative z-20 w-full flex flex-col gap-8 sm:gap-10 px-6 pt-28 pb-16 sm:px-12 md:px-20 lg:px-32 lg:py-32">
 					<h1 className="font-serif italic font-normal text-5xl sm:text-7xl lg:text-[6rem] leading-[1.05] text-white text-balance drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
-						Sua presença digital
+						Sua presença digital{" "}
 						<br />
 						elevada ao nível mais alto.
 					</h1>
@@ -39,7 +39,7 @@ export default async function Home() {
 					</p>
 
 					<div className="flex flex-wrap items-center gap-4 pt-2">
-						<Button asChild variant="default">
+						<Button asChild variant="inverse">
 							<Link href="/contato">
 								Comece seu projeto
 							</Link>
@@ -84,7 +84,7 @@ export default async function Home() {
 							Converse diretamente com Denis Forigo para planejar, desenhar e construir o seu próximo produto digital.
 						</p>
 					</div>
-					<Button asChild className="bg-primary text-white border-primary hover:bg-primary/90 shrink-0">
+					<Button asChild variant="default" className="shrink-0">
 						<Link href="/contato">Vamos conversar</Link>
 					</Button>
 				</div>

@@ -15,10 +15,10 @@ export default function NotFound() {
 				</p>
 
 				<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-					<Button asChild className="bg-primary text-white border-primary hover:bg-primary/90">
+					<Button asChild variant="default">
 						<Link href="/">Voltar para a home</Link>
 					</Button>
-					<Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
+					<Button asChild variant="outline">
 						<Link href="/trabalho">Ver trabalhos</Link>
 					</Button>
 				</div>

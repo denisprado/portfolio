@@ -1,7 +1,8 @@
 'use client'
 
 import classNames from 'classnames';
-import React, { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import React, { useRef, useState } from 'react';
 
 type StatusState = {
 	type: 'success' | 'error';
@@ -24,11 +25,28 @@ const PROJECT_TYPES = [
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ContactForm = () => {
-	const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-	const [projectType, setProjectType] = useState<string>('');
+	const searchParams = useSearchParams();
+	const initialTipoParam = searchParams.get('tipo')?.trim().toLowerCase() ?? '';
+	const matchedProjectType =
+		PROJECT_TYPES.find((option) => option.toLowerCase() === initialTipoParam) ?? '';
+	const initialProjetoParam = searchParams.get('projeto')?.trim();
+
+	const [formData, setFormData] = useState({
+		name: '',
+		email: '',
+		message: initialProjetoParam
+			? `Olá! Vi o projeto ${initialProjetoParam} no portfólio e gostaria de conversar sobre algo parecido.`
+			: '',
+	});
+	const [projectType, setProjectType] = useState<string>(matchedProjectType);
+	const [honeypot, setHoneypot] = useState('');
 	const [errors, setErrors] = useState<FieldErrors>({});
 	const [isLoading, setIsLoading] = useState(false);
 	const [status, setStatus] = useState<StatusState>(null);
+
+	const nameRef = useRef<HTMLInputElement | null>(null);
+	const emailRef = useRef<HTMLInputElement | null>(null);
+	const messageRef = useRef<HTMLTextAreaElement | null>(null);
 
 	const validate = (): FieldErrors => {
 		const nextErrors: FieldErrors = {};
@@ -47,6 +65,21 @@ const ContactForm = () => {
 		return nextErrors;
 	};
 
+	const focusFirstInvalid = (validationErrors: FieldErrors) => {
+		const target = validationErrors.name
+			? nameRef.current
+			: validationErrors.email
+				? emailRef.current
+				: validationErrors.message
+					? messageRef.current
+					: null;
+
+		if (target) {
+			target.focus();
+			target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		}
+	};
+
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		setStatus(null);
@@ -54,6 +87,7 @@ const ContactForm = () => {
 		const validationErrors = validate();
 		if (Object.keys(validationErrors).length > 0) {
 			setErrors(validationErrors);
+			focusFirstInvalid(validationErrors);
 			return;
 		}
 
@@ -68,6 +102,7 @@ const ContactForm = () => {
 					email: formData.email.trim(),
 					message: formData.message.trim(),
 					projectType: projectType || undefined,
+					website: honeypot || undefined,
 				}),
 			});
 
@@ -129,10 +164,21 @@ const ContactForm = () => {
 				</div>
 			)}
 
-			<div className="mb-6">
-				<span className="block mb-2.5 text-sm font-semibold text-neutral-dark-3">
-					Tipo de projeto <span className="font-normal text-neutral-dark-1/75">(opcional)</span>
-				</span>
+			<input
+				type="text"
+				name="website"
+				value={honeypot}
+				onChange={(e) => setHoneypot(e.target.value)}
+				tabIndex={-1}
+				autoComplete="off"
+				aria-hidden="true"
+				className="sr-only"
+			/>
+
+			<fieldset className="mb-6">
+				<legend className="mb-2.5 text-sm font-semibold text-neutral-dark-3">
+					Tipo de projeto <span className="font-normal text-neutral-dark-1/80">(opcional)</span>
+				</legend>
 				<div className="flex flex-wrap gap-2">
 					{PROJECT_TYPES.map((option) => {
 						const isSelected = projectType === option;
@@ -155,17 +201,19 @@ const ContactForm = () => {
 						);
 					})}
 				</div>
-			</div>
+			</fieldset>
 
 			<div className="mb-4">
 				<label htmlFor="name" className="block mb-2 text-sm font-semibold text-neutral-dark-3">
 					Nome <span aria-hidden="true" className="text-red-600">*</span>
 				</label>
 				<input
+					ref={nameRef}
 					type="text"
 					id="name"
 					name="name"
 					autoComplete="name"
+					maxLength={120}
 					value={formData.name}
 					onChange={handleChange}
 					placeholder="Seu nome"
@@ -189,10 +237,12 @@ const ContactForm = () => {
 					Email <span aria-hidden="true" className="text-red-600">*</span>
 				</label>
 				<input
+					ref={emailRef}
 					type="email"
 					id="email"
 					name="email"
 					autoComplete="email"
+					maxLength={200}
 					value={formData.email}
 					onChange={handleChange}
 					placeholder="seu@email.com"
@@ -216,8 +266,10 @@ const ContactForm = () => {
 					Mensagem <span aria-hidden="true" className="text-red-600">*</span>
 				</label>
 				<textarea
+					ref={messageRef}
 					id="message"
 					name="message"
+					maxLength={4000}
 					value={formData.message}
 					onChange={handleChange}
 					placeholder="Conte sobre o objetivo, prazos ou referências do seu projeto"

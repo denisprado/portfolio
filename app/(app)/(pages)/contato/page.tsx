@@ -1,10 +1,17 @@
+import type { Metadata } from 'next';
 import { getMediaUrl } from '@/app/helpers/media';
 import ContactForm from '@/components/contact';
 import { PageWrapper } from '@/components/page-wrapper';
 import configPromise from '@payload-config';
 import { Mail } from 'lucide-react';
 import Image from 'next/image';
+import { Suspense } from 'react';
 import { getPayload } from 'payload';
+
+export const metadata: Metadata = {
+	title: 'Contato · Platô Development',
+	description: 'Fale com a Platô Development sobre seu próximo website, produto digital ou identidade visual.',
+};
 
 export const revalidate = 60;
 
@@ -63,7 +70,9 @@ export default async function ContatoPage() {
 					</div>
 
 					<div className="lg:col-span-7">
-						<ContactForm />
+						<Suspense fallback={<div className="min-h-[480px] rounded-2xl border border-border bg-white p-8 shadow-sm" />}>
+							<ContactForm />
+						</Suspense>
 					</div>
 				</div>
 			</section>

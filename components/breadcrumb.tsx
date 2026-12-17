@@ -4,7 +4,7 @@ import Link from 'next/link';
 export default function BreadcrumbNav({ title }: { title: string }) {
 	return (
 		<nav aria-label="Breadcrumb">
-			<ol className="flex flex-wrap items-center gap-1.5 text-sm text-neutral-dark-1">
+			<ol className="flex flex-wrap items-center gap-1 text-sm text-neutral-dark-1">
 				<li>
 					<Link
 						href="/"
@@ -14,10 +14,8 @@ export default function BreadcrumbNav({ title }: { title: string }) {
 						<span>Início</span>
 					</Link>
 				</li>
-				<li aria-hidden="true" className="text-neutral-dark-1/60">
-					<ChevronRight size={14} />
-				</li>
-				<li>
+				<li className="inline-flex items-center gap-1">
+					<ChevronRight size={14} aria-hidden="true" className="text-neutral-dark-1/60 shrink-0" />
 					<Link
 						href="/trabalho"
 						className="inline-flex items-center min-h-[44px] px-1.5 rounded hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -25,11 +23,11 @@ export default function BreadcrumbNav({ title }: { title: string }) {
 						Trabalhos
 					</Link>
 				</li>
-				<li aria-hidden="true" className="text-neutral-dark-1/60">
-					<ChevronRight size={14} />
-				</li>
-				<li aria-current="page" className="font-medium text-neutral-dark-3 px-1.5">
-					{title}
+				<li className="inline-flex items-center gap-1" aria-current="page">
+					<ChevronRight size={14} aria-hidden="true" className="text-neutral-dark-1/60 shrink-0" />
+					<span className="font-medium text-neutral-dark-3 px-1.5">
+						{title}
+					</span>
 				</li>
 			</ol>
 		</nav>

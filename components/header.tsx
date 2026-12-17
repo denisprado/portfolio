@@ -16,17 +16,12 @@ const items: NavItemProps[] = [
 	{ href: "/contato", label: "contato", icon: <FaEnvelope size={14} aria-hidden="true" />, isPrimary: true },
 ];
 
-const mobileItems: NavItemProps[] = [
-	{ href: "/", label: "início" },
-	...items,
-];
-
 export const Header = () => {
 	const [isHovered, setIsHovered] = useState(false);
 	const [openPath, setOpenPath] = useState<string | null>(null);
 	const path = usePathname();
 	const mobileOpen = openPath === path;
-	const isImagePage = path === '/';
+	const isImagePage = path === '/' || path === '/index';
 
 	useEffect(() => {
 		if (!mobileOpen) {
@@ -42,7 +37,12 @@ export const Header = () => {
 	}, [mobileOpen]);
 
 	return (
-		<header className="relative w-full bg-white">
+		<header
+			className={classNames(
+				"w-full bg-white",
+				isImagePage ? "relative" : "sticky top-0 z-50 border-b border-border/60"
+			)}
+		>
 			<Container className={classNames("z-50 flex flex-row items-center justify-between w-full", { 'absolute inset-x-0 top-0': isImagePage })}>
 				<Link
 					href="/"
@@ -109,7 +109,7 @@ export const Header = () => {
 						)}
 					>
 						<ul className="flex flex-col gap-1.5">
-							{mobileItems.map((item) => {
+							{items.map((item) => {
 								const isCurrent =
 									path === item.href ||
 									(item.href === '/trabalho' && path.startsWith('/trabalho'));
@@ -123,10 +123,10 @@ export const Header = () => {
 											className={classNames(
 												"flex items-center justify-between w-full min-h-[44px] px-4 py-2.5 rounded-lg font-sans text-sm font-semibold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2",
 												{
-													"bg-white text-primary": isImagePage && isCurrent,
-													"bg-white/15 text-white hover:bg-white/25 focus-visible:ring-white": isImagePage && !isCurrent && item.isPrimary,
-													"text-white hover:bg-white/15 focus-visible:ring-white": isImagePage && !isCurrent && !item.isPrimary,
-													"bg-primary text-white": !isImagePage && (isCurrent || item.isPrimary),
+													"bg-white text-primary hover:bg-white/90 focus-visible:ring-white": isImagePage && item.isPrimary,
+													"text-white hover:bg-white/15 focus-visible:ring-white": isImagePage && !item.isPrimary,
+													"bg-primary text-white hover:bg-primary/90 focus-visible:ring-primary": !isImagePage && item.isPrimary,
+													"bg-primary/10 text-primary font-bold focus-visible:ring-primary": !isImagePage && isCurrent && !item.isPrimary,
 													"text-neutral-dark-3 hover:bg-neutral-light-1 focus-visible:ring-primary": !isImagePage && !isCurrent && !item.isPrimary,
 												}
 											)}

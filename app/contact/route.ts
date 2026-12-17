@@ -10,7 +10,15 @@ export async function POST(req: NextRequest) {
 			email?: string;
 			message?: string;
 			projectType?: string;
+			website?: string;
 		};
+
+		if (body.website?.trim()) {
+			return NextResponse.json(
+				{ message: "Formulário enviado com sucesso" },
+				{ status: 200 }
+			);
+		}
 
 		const name = body.name?.trim();
 		const email = body.email?.trim();
@@ -24,9 +32,30 @@ export async function POST(req: NextRequest) {
 			);
 		}
 
-		if (!EMAIL_REGEX.test(email)) {
+		if (name.length > 120) {
+			return NextResponse.json(
+				{ message: "O nome deve ter no máximo 120 caracteres." },
+				{ status: 400 }
+			);
+		}
+
+		if (email.length > 200 || !EMAIL_REGEX.test(email)) {
 			return NextResponse.json(
 				{ message: "Informe um endereço de email válido." },
+				{ status: 400 }
+			);
+		}
+
+		if (message.length > 4000) {
+			return NextResponse.json(
+				{ message: "A mensagem deve ter no máximo 4000 caracteres." },
+				{ status: 400 }
+			);
+		}
+
+		if (projectType && projectType.length > 80) {
+			return NextResponse.json(
+				{ message: "Tipo de projeto inválido." },
 				{ status: 400 }
 			);
 		}
@@ -74,8 +103,7 @@ export async function POST(req: NextRequest) {
 		console.error("Erro ao processar formulário:", error);
 		return NextResponse.json(
 			{
-				message: "Erro ao processar formulário",
-				error: error instanceof Error ? error.message : "Erro desconhecido",
+				message: "Não foi possível enviar sua mensagem no momento. Tente novamente em instantes.",
 			},
 			{ status: 500 }
 		);

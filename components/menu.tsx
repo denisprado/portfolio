@@ -21,8 +21,8 @@ const PILL_TRANSITION: Transition = { type: 'spring', stiffness: 450, damping: 3
 
 export function MenuItems({ items }: MenuItemsProps) {
 	const path = usePathname();
-	const isImagePage = path === '/';
-	const activeIndex = path === '/'
+	const isImagePage = path === '/' || path === '/index';
+	const activeIndex = isImagePage
 		? -1
 		: items.findIndex((item) =>
 			path === item.href || (item.href === '/trabalho' && path.startsWith('/trabalho'))
@@ -60,19 +60,19 @@ export function MenuItems({ items }: MenuItemsProps) {
 						<Link
 							href={href}
 							className={classNames(
-								"relative inline-flex items-center justify-center min-h-[44px] px-4 py-2 font-sans text-xs font-semibold uppercase rounded-full whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+								"relative inline-flex items-center justify-center min-h-[44px] px-4 py-2 font-sans text-xs uppercase rounded-full whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
 								{
-									"bg-transparent border border-white/80 text-white hover:bg-white/15 focus-visible:ring-white focus-visible:ring-offset-primary": isImagePage,
-									"bg-white text-primary hover:bg-primary/10 focus-visible:ring-primary focus-visible:ring-offset-neutral-light-1": !isImagePage && !isActive,
-									"bg-primary text-white focus-visible:ring-primary focus-visible:ring-offset-neutral-light-1": !isImagePage && isActive,
+									"font-semibold bg-transparent border border-white/80 text-white hover:bg-white/15 focus-visible:ring-white focus-visible:ring-offset-primary": isImagePage,
+									"font-semibold bg-transparent text-neutral-dark-2 hover:bg-white hover:text-primary focus-visible:ring-primary focus-visible:ring-offset-neutral-light-1": !isImagePage && !isActive,
+									"font-bold text-primary focus-visible:ring-primary focus-visible:ring-offset-neutral-light-1": !isImagePage && isActive,
 								}
 							)}
 							aria-current={isActive ? 'page' : undefined}
 						>
-							{isActive && (
+							{!isImagePage && isActive && (
 								<motion.span
 									aria-hidden="true"
-									className="absolute inset-0 rounded-full bg-primary"
+									className="absolute inset-0 rounded-full bg-primary/10 border border-primary/25"
 									layoutId={MENU_LAYOUT_ID}
 									transition={PILL_TRANSITION}
 								/>
