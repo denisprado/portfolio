@@ -54,7 +54,7 @@ export const LogoHeader = ({ isImagePage = false, isHovered = false }: LogoProps
 
 			<motion.div
 				aria-hidden="true"
-				className="pointer-events-none hidden md:flex items-center absolute left-0 top-1/2 -translate-y-1/2 w-[180px] origin-left"
+				className="pointer-events-none hidden md:flex items-center absolute inset-y-0 left-0 w-[180px] origin-left"
 				initial={false}
 				animate={{
 					opacity: isHovered ? 1 : 0,

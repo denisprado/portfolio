@@ -40,7 +40,7 @@ export const Header = () => {
 		<header
 			className={classNames(
 				"w-full bg-white",
-				isImagePage ? "relative" : "sticky top-0 z-50 border-b border-border/60"
+				isImagePage ? "relative" : "sticky top-0 z-50"
 			)}
 		>
 			<Container className={classNames("z-50 flex flex-row items-center justify-between w-full", { 'absolute inset-x-0 top-0': isImagePage })}>

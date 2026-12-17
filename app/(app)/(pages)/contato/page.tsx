@@ -22,18 +22,22 @@ export default async function ContatoPage() {
 	const avatarUrl = getMediaUrl(avatarFilename);
 
 	return (
-		<PageWrapper className="bg-neutral-light-1">
-			<section className="mx-auto max-w-7xl px-6 sm:px-12 lg:px-20 py-14 sm:py-20">
-				<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-					<div className="lg:col-span-5 flex flex-col gap-6">
-						<h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-neutral-dark-3 text-balance">
-							Vamos conversar sobre o seu projeto.
-						</h1>
-						<p className="max-w-[65ch] text-base sm:text-lg leading-relaxed text-neutral-dark-2 text-pretty">
-							Respondemos em até 24h úteis, diretamente com quem vai projetar e construir sua solução.
-						</p>
+		<PageWrapper className="bg-white">
+			<section className="w-full bg-white pt-12 pb-10 sm:pt-16 sm:pb-12 px-6 sm:px-12 lg:px-20">
+				<div className="mx-auto max-w-7xl flex flex-col gap-5">
+					<h1 className="max-w-3xl font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-neutral-dark-3 text-balance">
+						Vamos conversar sobre o seu projeto.
+					</h1>
+					<p className="max-w-[65ch] text-base sm:text-lg leading-relaxed text-neutral-dark-2 text-pretty">
+						Respondemos em até 24h úteis, diretamente com quem vai projetar e construir sua solução.
+					</p>
+				</div>
+			</section>
 
-						<div className="pt-2">
+			<section className="w-full bg-neutral-light-1 py-12 sm:py-16 px-6 sm:px-12 lg:px-20">
+				<div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+					<div className="lg:col-span-5 flex flex-col gap-6 rounded-2xl border border-border bg-white p-6 sm:p-8 shadow-sm">
+						<div>
 							<p className="text-xs font-semibold uppercase tracking-wider text-neutral-dark-1 mb-1">
 								Canal direto
 							</p>
@@ -46,9 +50,9 @@ export default async function ContatoPage() {
 							</a>
 						</div>
 
-						<div className="flex items-center gap-4 border-t border-border pt-6 mt-2">
+						<div className="flex items-center gap-4 border-t border-border pt-6">
 							{avatarUrl && (
-								<div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-border bg-white">
+								<div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-border bg-neutral-light-1">
 									<Image
 										src={avatarUrl}
 										fill
