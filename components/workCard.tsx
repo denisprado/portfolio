@@ -26,7 +26,8 @@ type CardsProps = {
 function getGridSpanClass(total: number, index: number) {
 	if (total === 1) return 'md:col-span-6';
 	if (total === 2 || total === 4) return 'md:col-span-3';
-	if (total === 5) return index < 2 ? 'md:col-span-3' : 'md:col-span-2';
+	if (total % 3 === 1) return index < 4 ? 'md:col-span-3' : 'md:col-span-2';
+	if (total % 3 === 2) return index < 2 ? 'md:col-span-3' : 'md:col-span-2';
 	return 'md:col-span-2';
 }
 

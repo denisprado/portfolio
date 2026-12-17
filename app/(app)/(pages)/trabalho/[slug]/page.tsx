@@ -47,6 +47,10 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
 		.filter((t): t is string => Boolean(t));
 	const scopeSummary = (skillTags.length > 0 ? skillTags : albumScopes).join(' · ');
 
+	const externalLinkLabel = data.url?.includes('github.com')
+		? 'Ver no GitHub'
+		: 'Visitar site ao vivo';
+
 	return (
 		<div className="flex flex-col w-full bg-neutral-light-1/70">
 			<div className="bg-white border-b border-border px-6 sm:px-12 lg:px-20 py-1.5">
@@ -93,7 +97,7 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
 								rel="noopener noreferrer"
 								className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
 							>
-								<span>Visitar site ao vivo</span>
+								<span>{externalLinkLabel}</span>
 								<ExternalLink size={16} aria-hidden="true" />
 							</a>
 						)}

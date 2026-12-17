@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ReactNode } from 'react';
 
 const Mockup = ({ children, url }: { children: ReactNode; url: string }) => {
+	const openLabel = url.includes('github.com') ? 'Abrir repositório' : 'Abrir site';
 	return (
 		<div className="w-full overflow-hidden rounded-xl border border-border bg-white shadow-sm">
 			<div className="flex items-center gap-3 border-b border-border bg-neutral-light-1/70 px-4 py-2.5">
@@ -22,7 +23,7 @@ const Mockup = ({ children, url }: { children: ReactNode; url: string }) => {
 				>
 					<span className="truncate">{url}</span>
 					<span className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
-						<span className="hidden sm:inline">Abrir site</span>
+						<span className="hidden sm:inline">{openLabel}</span>
 						<ExternalLink size={14} aria-hidden="true" />
 					</span>
 				</Link>
@@ -103,12 +104,21 @@ const Album = ({ album, fallbackImageUrl, workTitle }: AlbumProps) => {
 							return null;
 						}
 
+						const caption = item.description?.trim();
+
 						return (
 							<div key={item.id} className="flex flex-col gap-2 mb-4">
 								{mockUrl ? (
 									<Mockup url={mockUrl}>{content}</Mockup>
 								) : (
-									content
+									<div className="w-full overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+										{content}
+									</div>
+								)}
+								{caption && (
+									<p className="text-xs sm:text-sm text-neutral-dark-2 px-1">
+										{caption}
+									</p>
 								)}
 							</div>
 						);
